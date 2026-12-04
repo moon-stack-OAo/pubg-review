@@ -19,7 +19,7 @@
   --accent: oklch(72% 0.13 210);
   --accent-fg: oklch(14% 0.02 250);
   --accent-muted: oklch(72% 0.13 210 / 0.16);
-  --accent-border: oklch(72% 0.13 210 / 0.42);
+  --accent-border: oklch(72% 0.13 210 / 0.24);
 
   /* ——— Semantic / Status ——— */
   --success: oklch(72% 0.15 145);
@@ -86,7 +86,7 @@
   --leading-normal: 1.5;
   --tracking-tight: -0.02em;
   --tracking-wide: 0.04em;
-  --tracking-label: 0.06em;
+  --tracking-label: 0;
 
   /* ——— Spacing (4px base) ——— */
   --space-0: 0;
@@ -109,8 +109,8 @@
   --radius-pill: 999px;
 
   /* ——— Elevation ——— */
-  --shadow-sm: 0 1px 0 oklch(0% 0 0 / 0.35), 0 1px 2px oklch(0% 0 0 / 0.28);
-  --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.35), 0 1px 0 oklch(100% 0 0 / 0.03) inset;
+  --shadow-sm: none;
+  --shadow-md: none;
   --shadow-lg: 0 12px 32px oklch(0% 0 0 / 0.45);
   --shadow-focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
 
@@ -119,12 +119,12 @@
   --hairline-strong: 1px solid var(--border-strong);
 
   /* ——— Motion ——— */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 120ms;
   --duration-base: 180ms;
 
   /* ——— Layout ——— */
-  --nav-width: 14.5rem;
+  --nav-width: 15rem;
   --nav-collapsed: 4rem;
   --header-height: 3.25rem;
   --content-max: 80rem;

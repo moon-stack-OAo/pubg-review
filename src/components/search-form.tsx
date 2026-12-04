@@ -48,9 +48,9 @@ export function SearchForm() {
   );
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <fieldset className="min-w-0">
-        <legend className="mb-2 text-xs font-medium tracking-wide text-muted">
+        <legend className="mb-2 text-xs font-medium text-fg-secondary">
           平台
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -60,9 +60,9 @@ export function SearchForm() {
               <label
                 key={item}
                 className={cn(
-                  "platform-option relative inline-flex h-8 cursor-pointer items-center rounded-full border px-3 text-xs font-medium transition-colors",
+                  "platform-option relative inline-flex h-9 min-w-16 cursor-pointer items-center justify-center rounded-lg border px-3 text-sm font-medium transition-colors",
                   active
-                    ? "border-accent-border bg-accent-muted text-fg"
+                    ? "border-border-strong bg-surface-2 text-fg"
                     : "border-border bg-bg text-fg-secondary hover:bg-surface-hover hover:text-fg",
                 )}
               >
@@ -85,7 +85,7 @@ export function SearchForm() {
         <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
           <div
             className={cn(
-              "input-wrap flex h-[var(--control-h-lg)] items-center gap-2 rounded-md border bg-bg px-4",
+              "input-wrap flex h-[var(--control-h-lg)] items-center gap-2 rounded-lg border bg-bg px-4",
               "transition-[border-color,box-shadow] duration-150",
               "focus-within:border-accent focus-within:shadow-[var(--shadow-focus)]",
               error ? "border-danger focus-within:border-danger" : "border-border",
@@ -112,6 +112,7 @@ export function SearchForm() {
               placeholder="输入玩家昵称"
               aria-label="玩家昵称"
               aria-invalid={error}
+              aria-describedby="home-nickname-hint"
               autoComplete="off"
               className="h-full min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-base leading-none text-fg outline-none ring-0 placeholder:text-muted"
               autoFocus
@@ -126,17 +127,17 @@ export function SearchForm() {
           </Button>
         </div>
         {error ? (
-          <p className="text-xs text-danger">请输入昵称后再查询。</p>
+          <p id="home-nickname-hint" role="alert" className="text-xs leading-5 text-danger">请输入玩家昵称</p>
         ) : (
-          <p className="text-xs text-muted">
-            提示：昵称需与平台显示一致（大小写敏感）。未找到时可核对平台与拼写。
+          <p id="home-nickname-hint" className="text-xs leading-5 text-muted">
+            昵称区分大小写，需与所选平台一致；未找到时请核对平台和拼写
           </p>
         )}
       </form>
 
       {recent.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <div className="text-xs font-medium tracking-wide text-muted">
+          <div className="text-xs font-medium text-fg-secondary">
             最近搜索
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -144,17 +145,17 @@ export function SearchForm() {
               <Link
                 key={`${item.platform}:${item.name}`}
                 href={`/player/${item.platform}/${encodeURIComponent(item.name)}`}
-                className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 text-xs font-medium text-fg-secondary transition-colors hover:bg-surface-hover hover:text-fg"
+                className="inline-flex min-h-8 items-center gap-2 rounded-md border border-border bg-bg px-3 py-1 text-xs text-fg-secondary transition-colors hover:bg-surface-hover hover:text-fg"
               >
-                <span className="font-mono text-[10px] uppercase text-muted">
-                  {item.platform}
+                <span className="font-mono text-xs text-muted">
+                  {PLATFORM_LABEL[item.platform]}
                 </span>
                 {item.name}
               </Link>
             ))}
             <button
               type="button"
-              className="text-xs text-muted hover:text-fg"
+              className="min-h-8 rounded-md px-2 text-xs text-muted transition-colors hover:text-fg"
               onClick={clearRecentSearches}
             >
               清除

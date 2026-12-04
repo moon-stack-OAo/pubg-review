@@ -16,9 +16,9 @@ function isMutationRequest(request: NextRequest): boolean {
   ) {
     return true;
   }
-  // AI 生成仅 POST 算写；GET 只读缓存
+  // AI 生成与友伤解析使用写限流；GET 只读缓存
   if (
-    (pathname.includes("/report/ai") || pathname.includes("/season-review")) &&
+    (pathname.includes("/report/ai") || pathname.includes("/season-review") || pathname.includes("/friendly-fire")) &&
     request.method !== "GET"
   ) {
     return true;

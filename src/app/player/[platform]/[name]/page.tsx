@@ -1,6 +1,8 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import {buildMatchHref, buildPlayerReturnHref, firstQueryValues, type PageQuery} from "@/lib/navigation";
 import {BanStatusCard} from "@/components/ban-status-card";
+import {FriendlyFireCell} from "@/components/friendly-fire-cell";
+import {getCachedFriendlyFireViews} from "@/lib/telemetry/friendly-fire-view";
 import {ClanCard} from "@/components/clan-card";
 import {FormStatusCard} from "@/components/form-status-card";
 import {ReportTagChip} from "@/components/match-report-card";
@@ -915,7 +917,7 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
   );
 }
 
-function MatchTable({
+async function MatchTable({
   rows,
   primaryTags,
   platform,
@@ -945,9 +947,14 @@ function MatchTable({
   returnTo?: string;
   showSource?: boolean;
 }) {
+  if (!isPubgPlatform(platform)) return null;
+  const friendlyFire = await getCachedFriendlyFireViews(platform, rows.map(row => row.matchId), accountId);
+
   return (
-    <div className="min-w-0 max-w-full overflow-x-auto">
-      <table className="w-full min-w-[900px] whitespace-nowrap text-left text-sm tabular-nums">
+    <div className="min-w-0 max-w-full">
+      <p className="mb-2 text-xs leading-5 text-muted">友伤仅读本地遥测；未解析不代表无友伤。点击友伤状态可按场查询。</p>
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-[1100px] whitespace-nowrap text-left text-sm tabular-nums">
         <thead className="text-muted">
           <tr>
             <th className="px-2 py-2 font-medium">时间</th>
@@ -956,6 +963,7 @@ function MatchTable({
             <th className="px-2 py-2 font-medium">排名</th>
             <th className="px-2 py-2 font-medium">击杀</th>
             <th className="px-2 py-2 font-medium">伤害</th>
+            <th className="px-2 py-2 font-medium">友伤（造成 / 承受）</th>
             <th className="px-2 py-2 font-medium">存活</th>
             <th className="px-2 py-2 font-medium">标签</th>
             {showSource ? (
@@ -995,6 +1003,9 @@ function MatchTable({
                 <td className="px-2 py-2">{m.kills}</td>
                 <td className="px-2 py-2">{formatNumber(m.damage, 0)}</td>
                 <td className="px-2 py-2">
+                  <FriendlyFireCell matchId={m.matchId} platform={platform} accountId={accountId} initial={friendlyFire[m.matchId]} />
+                </td>
+                <td className="px-2 py-2">
                   {formatDuration(m.survivalTimeSec)}
                 </td>
                 <td className="px-2 py-2">
@@ -1017,6 +1028,7 @@ function MatchTable({
           })}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

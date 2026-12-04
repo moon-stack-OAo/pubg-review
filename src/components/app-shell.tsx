@@ -9,7 +9,7 @@ type IconProps = {className?: string};
 
 function SearchIcon({className}: IconProps) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
     </svg>
@@ -18,7 +18,7 @@ function SearchIcon({className}: IconProps) {
 
 function CrosshairIcon({className}: IconProps) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="7" />
       <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
       <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
@@ -28,7 +28,7 @@ function CrosshairIcon({className}: IconProps) {
 
 function StarIcon({className}: IconProps) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="m12 2.7 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9z" />
     </svg>
   );
@@ -36,7 +36,7 @@ function StarIcon({className}: IconProps) {
 
 function MenuIcon({className}: IconProps) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
       <path d="M4 6h16M4 12h16M4 18h16" />
     </svg>
   );
@@ -44,7 +44,7 @@ function MenuIcon({className}: IconProps) {
 
 function CloseIcon({className}: IconProps) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
       <path d="m6 6 12 12M18 6 6 18" />
     </svg>
   );
@@ -72,11 +72,11 @@ function isNavItemActive(href: string, pathname: string) {
 function Brand() {
   return (
     <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="PUBG Review 首页">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-accent font-mono text-[11px] font-semibold text-accent-fg">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border-strong bg-surface font-mono text-xs font-medium text-fg-secondary">
         PR
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold">PUBG Review</span>
+        <span className="block truncate text-sm font-medium">PUBG Review</span>
         <span className="block truncate text-xs text-muted">对局复盘分析台</span>
       </span>
     </Link>
@@ -95,13 +95,13 @@ function PrimaryNav({pathname, onNavigate}: {pathname: string; onNavigate?: () =
             aria-current={active ? "page" : undefined}
             onClick={onNavigate}
             className={cn(
-              "flex h-10 items-center gap-3 rounded-md border px-3 text-sm font-medium transition-colors",
+              "flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-medium transition-colors",
               active
-                ? "border-accent-border bg-accent-muted text-fg"
+                ? "border-border-strong bg-surface-2 text-fg"
                 : "border-transparent text-fg-secondary hover:bg-surface-hover hover:text-fg",
             )}
           >
-            <Icon className={cn("h-[18px] w-[18px] shrink-0", active && "text-accent")} />
+            <Icon className="h-4 w-4 shrink-0 text-fg-secondary" />
             <span>{label}</span>
           </Link>
         );

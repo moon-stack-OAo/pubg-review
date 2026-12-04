@@ -76,7 +76,7 @@ export function Card({
   return (
     <section
       className={cn(
-        "rounded-lg border border-border bg-surface p-4 shadow-[var(--shadow-sm)] md:p-5",
+        "rounded-xl border border-border bg-surface p-4 md:p-5",
         className,
       )}
     >
@@ -99,15 +99,15 @@ export function Kpi({
   return (
     <div
       className={cn(
-        "min-w-0 w-full sm:min-w-[var(--kpi-min)] sm:w-auto rounded-lg border border-border bg-surface-2 p-3",
+        "min-w-0 w-full sm:min-w-[var(--kpi-min)] sm:w-auto rounded-lg border border-border bg-surface-2 p-4",
         className,
       )}
       title={hint}
     >
-      <div className="text-xs font-medium uppercase tracking-[var(--tracking-label)] text-muted">
+      <div className="text-xs font-medium text-fg-secondary">
         {label}
       </div>
-      <div className="mt-1 font-mono text-4xl font-semibold leading-none tracking-tight text-fg tabular-nums">
+      <div className="mt-2 font-mono text-4xl font-medium leading-none text-fg tabular-nums">
         {value}
       </div>
     </div>
@@ -142,7 +142,7 @@ export function buttonClass(
   className = "",
 ) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-md border font-medium transition-[background,border-color,box-shadow,color,filter] duration-150 disabled:cursor-not-allowed whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-[background-color,border-color,color,filter] duration-[var(--duration-fast)] ease-[var(--ease-out)] disabled:cursor-not-allowed whitespace-nowrap",
     btnVariant[variant],
     btnSize[size],
     className,
